@@ -18,9 +18,9 @@ spec:
           ports:
             - containerPort: 8080
           securityContext:
-            runAsNonRoot: true
+            runAsNonRoot: false
             runAsUser: 10001
-            privileged: false
+            privileged: true
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
           resources:
