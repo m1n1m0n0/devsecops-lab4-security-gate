@@ -1,5 +1,5 @@
 # Scenario A, fix commit
-# captured 2026-12-10 19:02 UTC on commit a275a4c (scenario-a-policy-violation)
+# captured 2026-12-10 19:09 UTC on commit a275a4c (HEAD)
 
 $ conftest test k8s/deployment.yaml --policy policy/
 

@@ -1,20 +1,20 @@
 # Docker build, run as non-root, Trivy image scan
-# captured 2026-12-10 19:02 UTC on commit 7d7150a (main)
+# captured 2026-12-10 19:09 UTC on commit 0c169a3 (main)
 
 $ docker build -t payment-app:ci . && docker run --rm payment-app:ci && trivy image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 payment-app:ci
 build OK
 1180.0
 Payment processed successfully
 uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
-2026-12-10T19:02:16Z	INFO	[vuln] Vulnerability scanning is enabled
-2026-12-10T19:02:16Z	INFO	[secret] Secret scanning is enabled
-2026-12-10T19:02:16Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
-2026-12-10T19:02:16Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
-2026-12-10T19:02:16Z	INFO	Detected OS	family="debian" version="13.8"
-2026-12-10T19:02:16Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
-2026-12-10T19:02:16Z	INFO	Number of language-specific files	num=1
-2026-12-10T19:02:16Z	INFO	[python-pkg] Detecting vulnerabilities...
-2026-12-10T19:02:16Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
+2026-12-10T19:09:31Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T19:09:31Z	INFO	[secret] Secret scanning is enabled
+2026-12-10T19:09:31Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-10T19:09:31Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-12-10T19:09:31Z	INFO	Detected OS	family="debian" version="13.8"
+2026-12-10T19:09:31Z	INFO	[debian] Detecting vulnerabilities...	os_version="13" pkg_num=87
+2026-12-10T19:09:31Z	INFO	Number of language-specific files	num=1
+2026-12-10T19:09:31Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-10T19:09:31Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.76/guide/scanner/vulnerability#severity-selection for details.
 
 Report Summary
 

@@ -1,5 +1,5 @@
 # Application and security-script tests (Python 3.12)
-# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+# captured 2026-12-10 19:09 UTC on commit 0c169a3 (main)
 
 $ python -m pytest -v
 ============================= test session starts ==============================
@@ -31,6 +31,6 @@ tests/test_security.py::test_triage_scores_match_the_handout_formula PASSED [ 90
 tests/test_security.py::test_classify_boundaries PASSED                  [ 95%]
 tests/test_security.py::test_context_outranks_cvss_alone PASSED          [100%]
 
-============================== 21 passed in 0.23s ==============================
+============================== 21 passed in 1.16s ==============================
 
 exit code: 0

@@ -1,14 +1,14 @@
 # Trivy filesystem scan
-# captured 2026-12-10 19:02 UTC on commit 7d7150a (main)
+# captured 2026-12-10 19:09 UTC on commit 0c169a3 (main)
 
 $ trivy fs --severity HIGH,CRITICAL --exit-code 1 .
-2026-12-10T19:02:01Z	INFO	[vuln] Vulnerability scanning is enabled
-2026-12-10T19:02:01Z	INFO	[secret] Secret scanning is enabled
-2026-12-10T19:02:01Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
-2026-12-10T19:02:01Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
-2026-12-10T19:02:12Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
-2026-12-10T19:02:12Z	INFO	Number of language-specific files	num=1
-2026-12-10T19:02:12Z	INFO	[pip] Detecting vulnerabilities...
+2026-12-10T19:09:18Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-10T19:09:18Z	INFO	[secret] Secret scanning is enabled
+2026-12-10T19:09:18Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-10T19:09:18Z	INFO	[secret] Please see https://trivy.dev/docs/v0.76/guide/scanner/secret#recommendation for faster secret detection
+2026-12-10T19:09:24Z	WARN	[pip] Unable to find python `site-packages` directory. License detection is skipped.	err="unable to find path to Python executable"
+2026-12-10T19:09:25Z	INFO	Number of language-specific files	num=1
+2026-12-10T19:09:25Z	INFO	[pip] Detecting vulnerabilities...
 
 Report Summary
 

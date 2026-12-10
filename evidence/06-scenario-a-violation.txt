@@ -1,5 +1,5 @@
 # Scenario A, break commit
-# captured 2026-12-10 19:02 UTC on commit a787d6d (HEAD)
+# captured 2026-12-10 19:09 UTC on commit a787d6d (HEAD)
 
 $ conftest test k8s/deployment.yaml --policy policy/
 FAIL - k8s/deployment.yaml - main - Container payment-container must not run in privileged mode

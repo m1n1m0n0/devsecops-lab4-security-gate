@@ -1,5 +1,5 @@
 # Rego policy unit tests
-# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+# captured 2026-12-10 19:09 UTC on commit 0c169a3 (main)
 
 $ conftest verify --policy policy/
 
