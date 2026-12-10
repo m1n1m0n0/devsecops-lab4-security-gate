@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: insecure-payment-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: insecure-payment-app
+  template:
+    metadata:
+      labels:
+        app: insecure-payment-app
+    spec:
+      containers:
+        - name: insecure-container
+          image: nginx:latest
+          securityContext:
+            runAsNonRoot: false
+            privileged: true
+            allowPrivilegeEscalation: true
+          ports:
+            - containerPort: 80

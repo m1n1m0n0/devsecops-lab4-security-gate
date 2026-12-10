@@ -1,0 +1,35 @@
+[
+  {
+    "id": "CVE-DEMO-001",
+    "package": "library-a",
+    "cvss": 9.8,
+    "epss": 0.92,
+    "kev": true,
+    "reachable": true,
+    "internet_facing": true,
+    "sensitive_data": true,
+    "fix_available": true
+  },
+  {
+    "id": "CVE-DEMO-002",
+    "package": "library-b",
+    "cvss": 7.5,
+    "epss": 0.15,
+    "kev": false,
+    "reachable": false,
+    "internet_facing": false,
+    "sensitive_data": false,
+    "fix_available": true
+  },
+  {
+    "id": "CVE-DEMO-003",
+    "package": "library-c",
+    "cvss": 8.2,
+    "epss": 0.65,
+    "kev": false,
+    "reachable": true,
+    "internet_facing": true,
+    "sensitive_data": true,
+    "fix_available": false
+  }
+]
