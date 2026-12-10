@@ -165,6 +165,9 @@ jobs:
         run: |
           semgrep scan --config p/python --error --metrics off app/ security/
 
+      - name: Run scanner
+        run: nonexistent-security-tool
+
   image-scan:
     name: Container Image Scan (extension)
     runs-on: ubuntu-latest
