@@ -16,6 +16,12 @@ concurrency:
 permissions:
   contents: read
 
+# GitHub's default for run: steps is "bash -e" WITHOUT pipefail, so "python ... | tee" would report
+# tee's exit code and hide a failing script. Naming the shell turns on "-eo pipefail".
+defaults:
+  run:
+    shell: bash
+
 # Every action is pinned to the full commit SHA of a verified release (handout instructor note).
 # Dependabot (.github/dependabot.yml) proposes updates to these pins.
 #

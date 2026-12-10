@@ -25,11 +25,12 @@ Local outputs are in `evidence/`. GitHub run links are added after the branches 
 2. **Reproduce.** `gitleaks git .` finds it locally (`evidence/07-scenario-b-stage1.txt` to `stage3.txt`).
 3. **Isolate.** The scanner is behaving correctly: it cannot know the value is fake.
 4. **Hypothesize.** It is a test fixture. Check the four questions:
-   - Is it a real credential? No. It was typed by hand for this exercise and was never issued by any system.
+   - Is it a real credential? No. It was written for this exercise and was never issued by any system.
    - Is it in Git history? Yes, once it is committed. So removing the line alone would not clear the history finding.
    - Is it an active secret? No. Nothing accepts it.
    - Can the scanner exclude a verified fixture? Yes, by its fingerprint in `.gitleaksignore`.
-5. **Change one thing.** Add that single fingerprint to `.gitleaksignore`, with a comment naming the file, the reason and who verified it.
+5. **Change one thing.** Add that single fingerprint to `.gitleaksignore`, with a comment naming the file and the reason.
+   The reviewer who approves the PR confirms the exception.
    Do not disable Gitleaks, and do not ignore the whole file or rule.
 6. **Verify.** Gitleaks passes again. Any *other* secret in the same file would still be reported.
 7. **Document.** It is recorded here and in the `.gitleaksignore` comment. If a real credential had been committed,
@@ -55,9 +56,9 @@ who stays inside every threshold (business hours, internal runner, one secret) i
 
 ## Scenario E: a policy rule that never fires (found while building this repo)
 
-1. **Read.** There was no error at all. Reviewing `evidence/04`, the insecure deployment had **no** runAsUser message,
+1. **Read.** There was no error at all. In `evidence/04` the insecure deployment had **no** runAsUser message,
    although it sets no `runAsUser`. A silent pass is the most dangerous kind of gate failure.
-2. **Reproduce.** I ran `opa eval` on a two-line policy. `not input.x.runAsUser >= 10000` is **not** true when
+2. **Reproduce.** `opa eval` on a two-line policy shows that `not input.x.runAsUser >= 10000` is **not** true when
    `runAsUser` is missing, while `not input.x.runAsNonRoot == true` is.
 3. **Isolate.** The YAML, Conftest and the other rules were fine. The cause is Rego's handling of an undefined
    value inside a negated comparison.
@@ -70,3 +71,15 @@ who stays inside every threshold (business hours, internal runner, one secret) i
 7. **Document.** Prevention:
    - Every rule needs a test for the field being **missing**, not only for a wrong value.
    - The gate also asserts that `deployment-bad.yaml` is still rejected.
+
+## Scenario F: a gate that cannot fail (found while building this repo)
+
+1. **Read.** There was no error. The workflow ran `python security/anomaly_detector.py ... | tee reports/anomalies.txt`.
+2. **Reproduce.** `bash -e -c 'python security/anomaly_detector.py --fail-on HIGH | tee /dev/null'` exits **0**.
+   The same command under `bash -eo pipefail` exits **1**.
+3. **Isolate.** The cause is the shell, not the script. A GitHub Actions `run:` step without `shell:` uses `bash -e`
+   with no `pipefail`, so a pipeline returns the exit code of its last command (`tee`).
+4. **Hypothesize.** Any piped scanner step could turn a real failure, or a crash, into a green check.
+5. **Change one thing.** Set `defaults: run: shell: bash` for the whole workflow; GitHub then runs `bash -eo pipefail`.
+6. **Verify.** actionlint is clean. `--fail-on HIGH` now fails the step, and the default run (no `--fail-on`) still passes.
+7. **Document.** Prevention: name the shell (or `set -o pipefail`) in every workflow that pipes a check into `tee`, `grep` or `sed`.
