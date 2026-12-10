@@ -1,0 +1,20 @@
+# Scenario B stage 2: realistic fake value added
+# captured 2026-12-10 19:02 UTC on commit 8bc4e0c (HEAD)
+
+$ gitleaks git . --log-opts=main..HEAD
+7:02PM INF 2 commits scanned.
+7:02PM INF scanned ~330 bytes (330 bytes) in 222ms
+7:02PM WRN leaks found: 1
+Finding:     demo_password = "<fake value masked: see docs/examples/fake_credential_example.py on the scenario-b branch>"
+Secret:      <fake value masked: see docs/examples/fake_credential_example.py on the scenario-b branch>
+RuleID:      generic-api-key
+Entropy:     4.584962
+File:        docs/examples/fake_credential_example.py
+Line:        3
+Commit:      8bc4e0cc12ceaa44f949e51b536a29a6fdd7023a
+Author:      m1n1m0n0
+Date:        2026-12-10T18:55:53Z
+Fingerprint: 8bc4e0cc12ceaa44f949e51b536a29a6fdd7023a:docs/examples/fake_credential_example.py:generic-api-key:3
+
+
+exit code: 1

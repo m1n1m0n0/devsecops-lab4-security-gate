@@ -1,0 +1,17 @@
+# Opt-in hard gate
+# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+
+$ python security/anomaly_detector.py --fail-on HIGH
+
+SECURITY ANOMALY REPORT
+
+[ALERT] [HIGH] Build 105: Unusually long build (24 min, more than 3x the 4 min baseline)
+[ALERT] [LOW] Build 105: Execution outside normal hours (02:00)
+[ALERT] [MEDIUM] Build 105: External source IP (203.0.113.10)
+[ALERT] [HIGH] Build 105: Unusual secrets access (14 secrets, normal is 0-1)
+
+Total alerts: 4
+
+Decision: FAIL (alerts at or above HIGH)
+
+exit code: 1

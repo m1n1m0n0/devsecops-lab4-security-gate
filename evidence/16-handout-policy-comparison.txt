@@ -1,0 +1,60 @@
+# Handout's security.rego (Rego v0), unchanged, on Conftest 0.56.0 and 0.71.1
+# bad.yaml = handout deployment-bad.yaml; bare.yaml = Deployment with no securityContext, no resources, image 'nginx'
+
+$ conftest v0.56.0 test bad.yaml --policy handout-policy/
+FAIL - k8s/bad.yaml - main - Container insecure-container must define resource limits
+FAIL - k8s/bad.yaml - main - Container insecure-container must disable privilege escalation
+FAIL - k8s/bad.yaml - main - Container insecure-container must not run in privileged mode
+FAIL - k8s/bad.yaml - main - Container insecure-container must not use the latest image tag
+FAIL - k8s/bad.yaml - main - Container insecure-container must run as non-root
+
+5 tests, 0 passed, 0 warnings, 5 failures, 0 exceptions
+exit code: 1
+
+$ conftest v0.56.0 test bare.yaml --policy handout-policy/
+FAIL - k8s/bare.yaml - main - Container bare-container must define resource limits
+
+5 tests, 4 passed, 0 warnings, 1 failure, 0 exceptions
+exit code: 1
+
+$ conftest v0.71.1 test bad.yaml --policy handout-policy/
+Error: running test: load: loading policies: load: 10 errors occurred during loading:
+policy/security.rego:3: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:3: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:13: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:13: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:23: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:23: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:33: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:33: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:43: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:43: rego_parse_error: `contains` keyword is required for partial set rules
+exit code: 1
+
+$ conftest v0.71.1 test bare.yaml --policy handout-policy/
+Error: running test: load: loading policies: load: 10 errors occurred during loading:
+policy/security.rego:3: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:3: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:13: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:13: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:23: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:23: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:33: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:33: rego_parse_error: `contains` keyword is required for partial set rules
+policy/security.rego:43: rego_parse_error: `if` keyword is required before rule body
+policy/security.rego:43: rego_parse_error: `contains` keyword is required for partial set rules
+exit code: 1
+
+Same bare.yaml against this repo's policy/:
+FAIL - bare.tmp.yaml - main - Container bare-container must define cpu requests
+FAIL - bare.tmp.yaml - main - Container bare-container must define memory requests
+FAIL - bare.tmp.yaml - main - Container bare-container must define resource limits
+FAIL - bare.tmp.yaml - main - Container bare-container must disable privilege escalation
+FAIL - bare.tmp.yaml - main - Container bare-container must not use the latest image tag
+FAIL - bare.tmp.yaml - main - Container bare-container must run as non-root
+FAIL - bare.tmp.yaml - main - Container bare-container must set readOnlyRootFilesystem: true
+FAIL - bare.tmp.yaml - main - Container bare-container must set runAsUser to a specific non-root UID (10000 or above)
+FAIL - bare.tmp.yaml - main - Deployment bare must have at least two replicas
+
+9 tests, 0 passed, 0 warnings, 9 failures, 0 exceptions
+exit code: 1

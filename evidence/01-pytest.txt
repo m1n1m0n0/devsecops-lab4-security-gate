@@ -1,0 +1,36 @@
+# Application and security-script tests (Python 3.12)
+# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /w
+configfile: pytest.ini
+testpaths: tests
+collecting ... collected 21 items
+
+tests/test_ai_triage_prompt.py::test_redacts_key_value_credentials PASSED [  4%]
+tests/test_ai_triage_prompt.py::test_redacts_email_and_bearer PASSED     [  9%]
+tests/test_ai_triage_prompt.py::test_keeps_vulnerability_facts PASSED    [ 14%]
+tests/test_ai_triage_prompt.py::test_injection_text_stays_inside_the_data_block PASSED [ 19%]
+tests/test_ai_triage_prompt.py::test_data_cannot_close_the_wrapper PASSED [ 23%]
+tests/test_ai_triage_prompt.py::test_sample_finding_is_sanitized PASSED  [ 28%]
+tests/test_app.py::test_calculate_payment PASSED                         [ 33%]
+tests/test_app.py::test_invalid_payment PASSED                           [ 38%]
+tests/test_app.py::test_process_payment PASSED                           [ 42%]
+tests/test_app.py::test_large_payment PASSED                             [ 47%]
+tests/test_security.py::test_normal_build_has_no_alerts PASSED           [ 52%]
+tests/test_security.py::test_sample_data_flags_only_build_105 PASSED     [ 57%]
+tests/test_security.py::test_severities_for_build_105 PASSED             [ 61%]
+tests/test_security.py::test_duration_tiers PASSED                       [ 66%]
+tests/test_security.py::test_business_hours_edges PASSED                 [ 71%]
+tests/test_security.py::test_private_ranges_are_internal PASSED          [ 76%]
+tests/test_security.py::test_threshold_experiments PASSED                [ 80%]
+tests/test_security.py::test_fail_on_is_opt_in PASSED                    [ 85%]
+tests/test_security.py::test_triage_scores_match_the_handout_formula PASSED [ 90%]
+tests/test_security.py::test_classify_boundaries PASSED                  [ 95%]
+tests/test_security.py::test_context_outranks_cvss_alone PASSED          [100%]
+
+============================== 21 passed in 0.23s ==============================
+
+exit code: 0

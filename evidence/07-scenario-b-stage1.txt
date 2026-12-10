@@ -1,0 +1,9 @@
+# Scenario B stage 1: handout dummy-password file
+# captured 2026-12-10 19:02 UTC on commit e5c2a70 (HEAD)
+
+$ gitleaks git . --log-opts=main..HEAD
+7:02PM INF 1 commits scanned.
+7:02PM INF scanned ~107 bytes (107 bytes) in 1.26s
+7:02PM INF no leaks found
+
+exit code: 0

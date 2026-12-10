@@ -1,0 +1,7 @@
+# Scenario C: the step's command on an Ubuntu runner shell
+# captured 2026-12-10 19:02 UTC on commit 7d7150a (main)
+
+$ bash -e -c nonexistent-security-tool
+bash: line 1: nonexistent-security-tool: command not found
+
+exit code: 127

@@ -131,7 +131,8 @@ Push each branch **one commit at a time**, so every stage gets its own run. The 
 3. **Scenario PRs.** Push each scenario branch one commit at a time and open a PR for each. Check the expected
    failure, then the fix.
    - Merge A and C. Their final state equals `main` except for the history.
-   - For B, either merge it (the exception is documented) or close it unmerged; both are valid outcomes for the lab.
+   - For B, either merge it **with a merge commit** (not squash or rebase: the `.gitleaksignore` entry contains
+     the fixture commit's SHA) or close it unmerged. Both are valid outcomes for the lab.
 4. **Ruleset, last.** Settings, then Rules, then Rulesets, then New branch ruleset:
    - Name: `production-security-protection`. Target: default branch (`main`). Enforcement: Active.
    - Turn on:

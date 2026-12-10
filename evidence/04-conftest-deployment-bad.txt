@@ -1,0 +1,18 @@
+# Policy gate: insecure deployment (must fail)
+# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+
+$ conftest test k8s/deployment-bad.yaml --policy policy/
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must define cpu requests
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must define memory requests
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must define resource limits
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must disable privilege escalation
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must not run in privileged mode
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must not use the latest image tag
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must run as non-root
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must set readOnlyRootFilesystem: true
+FAIL - k8s/deployment-bad.yaml - main - Container insecure-container must set runAsUser to a specific non-root UID (10000 or above)
+FAIL - k8s/deployment-bad.yaml - main - Deployment insecure-payment-app must have at least two replicas
+
+10 tests, 0 passed, 0 warnings, 10 failures, 0 exceptions
+
+exit code: 1

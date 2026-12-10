@@ -1,0 +1,12 @@
+# Vulnerability prioritisation
+# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+
+$ python security/triage.py
+
+VULNERABILITY PRIORITIZATION
+
+CVE-DEMO-001 | library-a | CRITICAL | Score: 105
+CVE-DEMO-003 | library-c | HIGH | Score: 60
+CVE-DEMO-002 | library-b | LOW | Score: 25
+
+exit code: 0

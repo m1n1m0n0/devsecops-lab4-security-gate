@@ -1,0 +1,8 @@
+# Rego policy unit tests
+# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+
+$ conftest verify --policy policy/
+
+18 tests, 18 passed, 0 warnings, 0 failures, 0 exceptions, 0 skipped
+
+exit code: 0

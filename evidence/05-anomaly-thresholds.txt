@@ -1,0 +1,31 @@
+# Step 7.5 (baseline 15) and Scenario D (multiplier 1)
+# captured 2026-12-10 19:01 UTC on commit 7d7150a (main)
+
+$ python security/anomaly_detector.py --baseline 15; python security/anomaly_detector.py --multiplier 1
+--- --baseline 15
+
+SECURITY ANOMALY REPORT
+
+[ALERT] [LOW] Build 105: Execution outside normal hours (02:00)
+[ALERT] [MEDIUM] Build 105: External source IP (203.0.113.10)
+[ALERT] [HIGH] Build 105: Unusual secrets access (14 secrets, normal is 0-1)
+
+Total alerts: 3
+
+Decision: INVESTIGATE
+
+--- --multiplier 1
+
+SECURITY ANOMALY REPORT
+
+[ALERT] [MEDIUM] Build 102: Unusually long build (5 min, more than 1x the 4 min baseline)
+[ALERT] [HIGH] Build 105: Unusually long build (24 min, more than 3x the 4 min baseline)
+[ALERT] [LOW] Build 105: Execution outside normal hours (02:00)
+[ALERT] [MEDIUM] Build 105: External source IP (203.0.113.10)
+[ALERT] [HIGH] Build 105: Unusual secrets access (14 secrets, normal is 0-1)
+
+Total alerts: 5
+
+Decision: INVESTIGATE
+
+exit code: 0

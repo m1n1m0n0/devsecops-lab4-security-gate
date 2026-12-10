@@ -1,0 +1,9 @@
+# Scenario B stage 3: documented .gitleaksignore entry
+# captured 2026-12-10 19:02 UTC on commit c2368a9 (scenario-b-false-positive)
+
+$ gitleaks git . --log-opts=main..HEAD
+7:02PM INF 3 commits scanned.
+7:02PM INF scanned ~1130 bytes (1.13 KB) in 251ms
+7:02PM INF no leaks found
+
+exit code: 0

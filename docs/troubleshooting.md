@@ -22,7 +22,7 @@ Local outputs are in `evidence/`. GitHub run links are added after the branches 
 1. **Read.** The handout's file (`password = "example-not-a-real-password"` in a comment) produced **no finding**:
    Gitleaks and Trivy both skip it because the value has low entropy. A value that looks random
    (`docs/examples/fake_credential_example.py`) **is** reported by Gitleaks.
-2. **Reproduce.** `gitleaks git .` finds it locally (`evidence/07-scenario-b-gitleaks.txt`).
+2. **Reproduce.** `gitleaks git .` finds it locally (`evidence/07-scenario-b-stage1.txt` to `stage3.txt`).
 3. **Isolate.** The scanner is behaving correctly: it cannot know the value is fake.
 4. **Hypothesize.** It is a test fixture. Check the four questions:
    - Is it a real credential? No. It was typed by hand for this exercise and was never issued by any system.
