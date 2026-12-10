@@ -1,0 +1,10 @@
+# Verified exceptions. Each entry: one finding, why it is safe, and the PR that approved it.
+#
+# Scenario B (Lab 4, Task 6): docs/examples/fake_credential_example.py line 3, rule generic-api-key.
+# A teaching fixture written for this exercise: never issued by any system, not valid anywhere,
+# nothing to revoke or rotate. Only this one finding is excepted; any other secret in the same
+# file is still reported. Approval is recorded by the reviewer on the Scenario B pull request.
+# The first line is the git-history fingerprint (it contains the commit SHA, so merge this branch
+# with a merge commit, not squash or rebase). The second is for "gitleaks dir ." working-tree scans.
+cf947bf887767300f21828a9cf537c57bddf7839:docs/examples/fake_credential_example.py:generic-api-key:3
+docs/examples/fake_credential_example.py:generic-api-key:3
