@@ -1,0 +1,23 @@
+# Task 8 test: direct push to protected main (rejected by the ruleset)
+# run 2026-12-11 by the repository owner from local main, 1 commit ahead (302e68a);
+# the same commit was then merged through PR #5 (merge commit 835a185, main run #16 green)
+
+$ git push origin main
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 32 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (5/5), 39.70 KiB | 13.23 MiB/s, done.
+Total 5 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (4/4), completed with 4 local objects.
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: Review all repository rules at https://github.com/m1n1m0n0/devsecops-lab4-security-gate/rules?ref=refs%2Fheads%2Fmain
+remote:
+remote: - Changes must be made through a pull request.
+remote:
+remote: - 6 of 6 required status checks are expected.
+remote:
+To https://github.com/m1n1m0n0/devsecops-lab4-security-gate.git
+ ! [remote rejected] main -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/m1n1m0n0/devsecops-lab4-security-gate.git'
+exit code: 1

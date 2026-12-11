@@ -18,7 +18,7 @@ security/ai_triage_prompt.py     sanitizer + structured prompt builder (never ca
 data/                            sample pipeline events, findings, raw scanner finding with injection text
 docs/ai-triage-report.md         Task 4 report: human verification and decision
 docs/troubleshooting.md          Tasks 6-7: six scenarios, 7-step method
-evidence/                        01-16: local run outputs with real exit codes; 17-22 and screenshots/: GitHub runs
+evidence/                        01-16: local run outputs with real exit codes; 17-23 and screenshots/: GitHub runs
 LAB 4 - Security Gate - Report.docx   lab report (all tasks, local and GitHub results)
 .github/workflows/security-gate.yml
 ```
