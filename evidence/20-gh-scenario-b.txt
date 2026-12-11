@@ -1,0 +1,38 @@
+# Scenario B: possible false positive (PR #2)
+# captured 2026-12-11 05:29 UTC with gh from github.com/m1n1m0n0/devsecops-lab4-security-gate
+
+PR #2 Scenario B: secret-scanner false positive  branch=scenario-b-false-positive  opened 2026-12-10T20:06:09Z  MERGED 2026-12-11T05:21:35Z  merge commit 515ba5b
+Runs on this PR (pull_request event):
+  run #4  commit e5c2a70  2026-12-10T20:06:14Z  => success
+  run #5  commit cf947bf  2026-12-10T20:08:13Z  => failure
+  run #6  commit 037ad38  2026-12-10T20:12:06Z  => success
+
+--- Stage 2 run (fake value, no exception yet): Gitleaks Secret Detection
+Run #5  id 48636362085  event=pull_request  branch=scenario-b-false-positive  commit=cf947bf  started 2026-12-10T20:08:13Z  => failure
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  X Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  ✓ Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)
+event type: pull_request
+Finding:     demo_password = "REDACTED"
+RuleID:      generic-api-key
+File:        docs/examples/fake_credential_example.py
+Fingerprint: cf947bf887767300f21828a9cf537c57bddf7839:docs/examples/fake_credential_example.py:generic-api-key:3
+8:08PM WRN leaks found: 1
+
+--- Stage 3 run (.gitleaksignore entry added)
+Run #6  id 48637126411  event=pull_request  branch=scenario-b-false-positive  commit=037ad38  started 2026-12-10T20:12:06Z  => success
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  ✓ Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  ✓ Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)
+
+PR #2 was merged with a merge commit, so commit cf947bf (named in .gitleaksignore) is unchanged on main.

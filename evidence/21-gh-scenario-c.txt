@@ -1,0 +1,36 @@
+# Scenario C: tool error, and the ruleset blocking the merge (PR #3)
+# captured 2026-12-11 05:29 UTC with gh from github.com/m1n1m0n0/devsecops-lab4-security-gate
+
+PR #3 Scenario C: tool error  branch=scenario-c-tool-error  opened 2026-12-11T05:21:57Z  MERGED 2026-12-11T05:24:55Z  merge commit 8cf5864
+Runs on this PR (pull_request event):
+  run #10  commit 5c790af  2026-12-11T05:22:00Z  => failure
+  run #11  commit 885c8fe  2026-12-11T05:23:35Z  => success
+
+--- Break commit run: Semgrep SAST Scan job
+Run #10  id 48720124284  event=pull_request  branch=scenario-c-tool-error  commit=5c790af  started 2026-12-11T05:22:00Z  => failure
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  ✓ Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  X Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)
+##[group]Run nonexistent-security-tool
+nonexistent-security-tool
+/home/runner/work/_temp/d83a0f16-82b4-4a24-a155-fd4cfd72f4e5.sh: line 1: nonexistent-security-tool: command not found
+##[error]Process completed with exit code 127.
+
+Merge state of PR #3 while the break run had failed (observed with 'gh pr list' at 2026-12-11 05:23 UTC):
+  #3 OPEN scenario-c-tool-error BLOCKED
+
+--- Fix commit run
+Run #11  id 48720325475  event=pull_request  branch=scenario-c-tool-error  commit=885c8fe  started 2026-12-11T05:23:35Z  => success
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  ✓ Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  ✓ Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)
