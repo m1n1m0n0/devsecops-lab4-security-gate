@@ -18,7 +18,8 @@ security/ai_triage_prompt.py     sanitizer + structured prompt builder (never ca
 data/                            sample pipeline events, findings, raw scanner finding with injection text
 docs/ai-triage-report.md         Task 4 report: human verification and decision
 docs/troubleshooting.md          Tasks 6-7: six scenarios, 7-step method
-evidence/                        local run outputs with real exit codes
+evidence/                        01-16: local run outputs with real exit codes; 17-22 and screenshots/: GitHub runs
+LAB 4 - Security Gate - Report.docx   lab report (all tasks, local and GitHub results)
 .github/workflows/security-gate.yml
 ```
 
@@ -121,6 +122,10 @@ All the checks below were run locally before the first push; outputs are in `evi
 | `scenario-c-tool-error` | 1: step running `nonexistent-security-tool`; 2: step removed | 1st: **fails with exit 127**. 2nd: green |
 
 Scenario D (threshold tuning) is a local experiment: see `docs/troubleshooting.md`.
+
+On GitHub all three behaved as expected: PR #1 (runs #2 fail, #3 pass), PR #2 (#4 pass, #5 Gitleaks fail, #6 pass),
+PR #3 (#10 fail with exit 127 while the ruleset reported the PR as BLOCKED, #11 pass). Final main run #12: all 8 jobs
+green. Evidence 17-22 was captured with `gh`.
 
 Push each branch **one commit at a time**, so every stage gets its own run, and **wait for each run to finish**
 before pushing the next commit: the workflow's `cancel-in-progress` cancels a running check when a newer

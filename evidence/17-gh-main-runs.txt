@@ -1,0 +1,50 @@
+# Security gate runs on main
+# captured 2026-12-11 05:29 UTC with gh from github.com/m1n1m0n0/devsecops-lab4-security-gate
+
+$ gh run list --branch main --workflow security-gate.yml
+#12  push  8cf5864  success  2026-12-11T05:25:00Z  Merge pull request #3 from m1n1m0n0/scenario-c-tool-error
+#9  push  c2ca306  success  2026-12-11T05:21:50Z  Merge pull request #1 from m1n1m0n0/scenario-a-policy-violation
+#8  push  515ba5b  cancelled  2026-12-11T05:21:38Z  Merge pull request #2 from m1n1m0n0/scenario-b-false-positive
+#7  workflow_dispatch  63c7230  failure  2026-12-11T05:17:13Z  DevSecOps Security Gate
+#1  push  63c7230  failure  2026-12-10T20:01:35Z  Merge GitHub's initial commit; keep the lab README, combine .gitignore
+
+--- Run #1 (first push): Gitleaks failed before scanning anything
+Run #1  id 48635051794  event=push  branch=main  commit=63c7230  started 2026-12-10T20:01:35Z  => failure
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  X Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  ✓ Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)
+gitleaks cmd: gitleaks detect --redact -v --exit-code=2 --report-format=sarif --report-path=results.sarif --log-level=debug --log-opts=--no-merges --first-parent 7d7150abb32e9cbeffa2c1e55d5cc10dbf194492^..63c72309209fcc98583e3fdd1a2450b3e4c5e929
+8:01PM ERR [git] fatal: ambiguous argument '7d7150abb32e9cbeffa2c1e55d5cc10dbf194492^..63c72309209fcc98583e3fdd1a2450b3e4c5e929': unknown revision or path not in the working tree.
+8:01PM WRN scanned ~0 bytes (0)
+##[error]ERROR: Unexpected exit code [1]
+
+--- Run #7 (manual, full history, before PR #2 was merged): the Scenario B fixture, not yet allowlisted on main
+Run #7  id 48719524998  event=workflow_dispatch  branch=main  commit=63c7230  started 2026-12-11T05:17:13Z  => failure
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  X Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  ✓ Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)
+event type: workflow_dispatch
+RuleID:      generic-api-key
+File:        docs/examples/fake_credential_example.py
+5:17AM WRN leaks found: 1
+
+--- Run #12 (after merging PRs #1, #2 and #3): final state of main
+Run #12  id 48720499143  event=push  branch=main  commit=8cf5864  started 2026-12-11T05:25:00Z  => success
+  ✓ Application Tests
+  ✓ Container Image Scan (extension)
+  ✓ Gitleaks Secret Detection
+  ✓ OPA Policy Gate
+  ✓ Pipeline Anomaly Detection
+  ✓ Semgrep SAST Scan
+  ✓ Trivy Vulnerability Scan
+  ✓ Vulnerability Prioritization (extension)

@@ -1,0 +1,53 @@
+# Job logs from the final main run (#12)
+# captured 2026-12-11 05:29 UTC with gh from github.com/m1n1m0n0/devsecops-lab4-security-gate
+
+--- Application Tests
+Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+collecting ... collected 21 items
+============================== 21 passed in 0.03s ==============================
+
+--- OPA Policy Gate
+echo "${CONFTEST_SHA256}  conftest.tar.gz" | sha256sum --check
+conftest.tar.gz: OK
+18 tests, 18 passed, 0 warnings, 0 failures, 0 exceptions, 0 skipped
+9 tests, 9 passed, 0 warnings, 0 failures, 0 exceptions
+echo "deployment-bad.yaml rejected as expected"
+10 tests, 0 passed, 0 warnings, 10 failures, 0 exceptions
+deployment-bad.yaml rejected as expected
+
+--- Pipeline Anomaly Detection
+[ALERT] [HIGH] Build 105: Unusually long build (24 min, more than 3x the 4 min baseline)
+[ALERT] [LOW] Build 105: Execution outside normal hours (02:00)
+[ALERT] [MEDIUM] Build 105: External source IP (203.0.113.10)
+[ALERT] [HIGH] Build 105: Unusual secrets access (14 secrets, normal is 0-1)
+Total alerts: 4
+Decision: INVESTIGATE
+
+--- Trivy Vulnerability Scan
+│      Target      │ Type │ Vulnerabilities │ Secrets │
+│ requirements.txt │ pip  │        0        │    -    │
+- '0': Clean (no security findings detected)
+
+--- Gitleaks Secret Detection
+event type: push
+5:25AM INF 4 commits scanned.
+5:25AM INF no leaks found
+
+--- Semgrep SAST Scan
+ • Findings: 0 (0 blocking)
+ • Rules run: 151
+ • Targets scanned: 5
+Ran 151 rules on 5 files: 0 findings.
+
+--- Container Image Scan (extension)
+[python-pkg] Detecting vulnerabilities...
+│ payment-app:ci (debian 13.8)                                              │   debian   │        0        │    -    │
+│ usr/local/lib/python3.12/site-packages/iniconfig-2.3.1.dist-info/METADATA │ python-pkg │        0        │    -    │
+│ usr/local/lib/python3.12/site-packages/packaging-26.4.dist-info/METADATA  │ python-pkg │        0        │    -    │
+│ usr/local/lib/python3.12/site-packages/pip-25.0.1.dist-info/METADATA      │ python-pkg │        0        │    -    │
+│ usr/local/lib/python3.12/site-packages/pluggy-1.7.0.dist-info/METADATA    │ python-pkg │        0        │    -    │
+
+--- Vulnerability Prioritization (extension)
+CVE-DEMO-001 | library-a | CRITICAL | Score: 105
+CVE-DEMO-003 | library-c | HIGH | Score: 60
+CVE-DEMO-002 | library-b | LOW | Score: 25

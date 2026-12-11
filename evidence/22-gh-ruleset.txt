@@ -1,0 +1,18 @@
+# Ruleset production-security-protection (Lab Task 8)
+# captured 2026-12-11 05:29 UTC with gh from github.com/m1n1m0n0/devsecops-lab4-security-gate
+
+$ gh api repos/m1n1m0n0/devsecops-lab4-security-gate/rulesets/<id>
+name: production-security-protection
+enforcement: active
+target: branch ~DEFAULT_BRANCH
+bypass actors: 0
+rule: deletion
+rule: non_fast_forward
+rule: pull_request  required approvals=0  merge methods=merge,squash,rebase
+rule: required_status_checks  (require up to date: false)
+   - Application Tests  [GitHub Actions app 15368]
+   - OPA Policy Gate  [GitHub Actions app 15368]
+   - Pipeline Anomaly Detection  [GitHub Actions app 15368]
+   - Trivy Vulnerability Scan  [GitHub Actions app 15368]
+   - Gitleaks Secret Detection  [GitHub Actions app 15368]
+   - Semgrep SAST Scan  [GitHub Actions app 15368]
